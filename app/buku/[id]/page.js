@@ -22,6 +22,7 @@ WHERE buku.id = ?`,
                     <tr><th>Penulis</th><td>{buku.penulis}</td></tr>
                     <tr><th>Tahun Terbit</th><td>{buku.tahun}</td></tr>
                     <tr><th>Harga</th><td>{formatRupiah(buku.harga)}</td></tr>
+                    <tr><th>Stok</th><td>{buku.stok}</td></tr>
                     <tr><th>Kategori</th><td>{buku.nama_kategori}</td></tr>
                 </tbody>
             </table>

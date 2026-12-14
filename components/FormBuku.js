@@ -29,6 +29,10 @@ export default function FormBuku({ daftarKategori, buku }) {
             <input id="harga" name="harga" type="number" step="0.01" defaultValue={awal.harga} />
             {galat.harga && <p className="galat">{galat.harga}</p>}
 
+            <label htmlFor="stok">Stok</label>
+            <input id="stok" name="stok" type="number" min="0" step="1" defaultValue={awal.stok ?? 0} />
+            {galat.stok && <p className="galat">{galat.stok}</p>}
+
             <label htmlFor="kategori_id">kategori</label>
             <select
                 id="kategori_id"

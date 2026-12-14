@@ -11,6 +11,7 @@ export async function simpanBuku(stateSebelumnya, formData) {
         penulis: formData.get("penulis").trim(),
         tahun: formData.get("tahun").trim(),
         harga: formData.get("harga").trim(),
+        stok: formData.get("stok").trim(),
         kategori_id: formData.get("kategori_id"),
     };
 
@@ -33,22 +34,27 @@ export async function simpanBuku(stateSebelumnya, formData) {
         galat.harga = "Harga harus angka 0 sampai 99.999.999,99.";
     }
 
+    const stok = Number(nilai.stok);
+    if (nilai.stok === "" || !Number.isInteger(stok) || stok < 0) {
+        galat.stok = "Stok harus bilangan bulat 0 atau lebih.";
+    }
+
     if (nilai.kategori_id === "") galat.kategori_id = "Kategori wajib dipilih.";
 
     if (Object.keys(galat).length > 0) {
         return { galat, nilai };
     }
 
-    const data = [nilai.judul, nilai.penulis, tahun, harga, nilai.kategori_id];
+    const data = [nilai.judul, nilai.penulis, tahun, harga, stok, nilai.kategori_id];
     try {
         if (nilai.id) {
             await db.query(
-                "UPDATE buku SET judul = ?, penulis = ?, tahun = ?, harga = ?, kategori_id = ? WHERE id = ?",
+                "UPDATE buku SET judul = ?, penulis = ?, tahun = ?, harga = ?, stok = ?, kategori_id = ? WHERE id = ?",
                 [...data, nilai.id]
             );
         } else {
             await db.query(
-                "INSERT INTO buku (judul, penulis, tahun, harga, kategori_id) VALUES (?, ?, ?, ?, ?)",
+                "INSERT INTO buku (judul, penulis, tahun, harga, stok, kategori_id) VALUES (?, ?, ?, ?, ?, ?)",
                 data
             );
         }

@@ -4,7 +4,7 @@ import TabelBuku from "@/components/TabelBuku";
 
 export default async function HalamanBuku() {
     const [daftarBuku] = await db.query(`
-    SELECT buku.id, buku.judul, buku.penulis, buku.tahun, buku.harga,
+    SELECT buku.id, buku.judul, buku.penulis, buku.tahun, buku.harga, buku.stok,
            kategori.nama AS nama_kategori
     FROM buku
     JOIN kategori ON kategori.id = buku.kategori_id

@@ -26,6 +26,7 @@ export default function TabelBuku({ daftarBuku }) {
                         <th>Penulis</th>
                         <th>Tahun</th>
                         <th className="angka">Harga</th>
+                        <th className="angka">Stok</th>
                         <th>Kategori</th>
                         <th>Aksi</th>
                     </tr>
@@ -39,6 +40,7 @@ export default function TabelBuku({ daftarBuku }) {
                             <td>{buku.penulis}</td>
                             <td>{buku.tahun}</td>
                             <td className="angka">{formatRupiah(buku.harga)}</td>
+                            <td className="angka">{buku.stok}</td>
                             <td>{buku.nama_kategori}</td>
                             <td>
                                 <div className="aksi">
